@@ -129,6 +129,113 @@ Access via [Twilio Console](https://console.twilio.com/us1/develop/phone-numbers
 4. **Business hours** - Call during appropriate times
 5. **Register numbers** - Enable STIR/SHAKEN
 
+> **Tip:** For advanced analytics including scoring, heatmaps, and carrier blocking data, see [Voice Insights Trust & Engagement](#voice-insights-trust--engagement) below.
+
+---
+
+## Voice Insights Trust & Engagement
+
+### What It Is
+
+A dashboard (Public Beta) for monitoring and improving call deliverability. Part of [Voice Insights Advanced Features](https://www.twilio.com/docs/voice/voice-insights/voice-insights-trust-engagement-insights).
+
+**Key capabilities:**
+- Monitor account-level trust posture
+- Identify behaviors driving low trust before carrier penalties
+- Determine optimal calling windows
+- Measure branded calling ROI
+- Find and remediate blocked numbers
+
+### Trust Scoring System
+
+The dashboard combines four parameters:
+
+| Parameter | Low Risk | Medium Risk | High Risk |
+|-----------|----------|-------------|-----------|
+| **Answer Rate (ASR)** | >75% | 40-75% | <40% |
+| **Short Calls** (<10s) | <7% | 7-15% | >15% |
+| **Blocked Calls** | <3% | 3-5% | >5% |
+| **Potential Robocalls** | <0.5% | 0.5-1% | >1% |
+
+**Overall Score:**
+- **Excellent**: All parameters low-risk
+- **Needs Attention**: One or more high-risk parameters
+
+### Dashboard Visualizations
+
+| Visualization | Purpose |
+|---------------|---------|
+| **Sankey Call Funnel** | Track call journey: Attempt → Outcome → Answer Type → Duration |
+| **Answer Rate Heatmap** | Identify optimal calling windows by hour/day |
+| **Blocked Calls by Carrier** | Track AT&T, T-Mobile, Verizon blocking (US) |
+| **Duration Distribution** | Pie chart of call lengths (1-10s, 10-30s, 30-60s, 60-90s, 90s+) |
+| **AMD Breakdown** | Person vs Voicemail vs Unknown (requires AMD) |
+| **Branded vs Unbranded** | A/B comparison of answer rates |
+
+### Key Metrics
+
+**Engagement:**
+- Total outbound PSTN calls
+- Unique phone numbers dialed
+- Average call duration
+- Silent calls percentage
+
+**Trust:**
+- STIR/SHAKEN attestation-A percentage
+- Voice Integrity usage rate
+- Branded call answer rate
+- Human answer rate (requires AMD)
+
+### Optimal Calling Windows
+
+Use the **Answer Rate Heatmap** to find best times:
+1. View answer rates by hour and day of week
+2. Enable AMD to filter for human-only answers
+3. Focus outreach during high-answer-rate windows
+4. Avoid consistently low-performing times
+
+### Blocked Call Analysis
+
+Drill into carrier-specific blocking:
+1. View time-series by carrier (AT&T, T-Mobile, Verizon)
+2. Click to see specific blocked numbers
+3. Identify numbers needing remediation
+4. Track blocking trends over time
+
+### Requirements
+
+- **Voice Insights Advanced Features** subscription (required)
+- **AMD enablement** for human-answer metrics
+- **Branded Calling setup** for branded/unbranded comparison
+- **US phone numbers** for carrier blocking data
+
+> **Note:** Public Beta - not covered by standard Twilio SLA.
+
+### Recommended Actions
+
+**For high blocked call rates:**
+- Identify affected numbers in dashboard
+- Apply Voice Integrity remediation
+- Reduce redial frequency
+- Honor DNC policies
+- Enable Branded Calling
+
+**For robocall indicators (SIP 404s):**
+- Validate lead lists before calling
+- Avoid sequential dialing patterns
+- Quarantine high-error numbers
+- Strengthen consent-based sourcing
+
+**For improving answer rates:**
+- Use heatmap to optimize call windows
+- A/B test with Branded Calling
+- Refine number pools
+- Target 60+ second calls (best ROI proxy)
+
+### Access the Dashboard
+
+Console: [Voice Insights](https://console.twilio.com/us1/monitor/insights/voice) → Trust & Engagement tab
+
 ---
 
 ## Branded Calling
@@ -291,6 +398,7 @@ For high-volume calling:
 - [Trust Hub Overview](https://www.twilio.com/docs/trust-hub)
 - [STIR/SHAKEN](https://www.twilio.com/docs/voice/trusted-calling-with-shakenstir)
 - [Voice Integrity](https://www.twilio.com/docs/voice/voice-integrity)
+- [Voice Insights Trust & Engagement](https://www.twilio.com/docs/voice/voice-insights/voice-insights-trust-engagement-insights)
 - [Branded Calling](https://www.twilio.com/docs/voice/branded-calling)
 
 ### Industry Resources
